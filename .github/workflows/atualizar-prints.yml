@@ -1,0 +1,32 @@
+# Gera (ou atualiza) os prints de referência da regressão visual no mesmo
+# ambiente Linux do CI e faz commit deles. Rodar manualmente quando uma
+# mudança visual for intencional e aprovada.
+name: Atualizar prints de referência
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx bddgen && npx playwright test --project=visual-desktop --project=visual-celular --update-snapshots
+        env:
+          CI: 'true'
+      - name: Commit dos prints
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tests/__prints__
+          git diff --cached --quiet || git commit -m "Atualiza prints de referência da regressão visual"
+          git push

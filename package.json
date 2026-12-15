@@ -1,0 +1,16 @@
+{
+  "name": "qa-finamoney",
+  "version": "1.0.0",
+  "private": true,
+  "description": "QA completo do FinaMoney: plano, BDD em Gherkin executável, 3 navegadores, regressão visual e bugs rastreados",
+  "scripts": {
+    "test": "bddgen && playwright test",
+    "test:visual": "bddgen && playwright test --project=visual",
+    "atualizar-prints": "bddgen && playwright test --project=visual --update-snapshots",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "playwright-bdd": "^9.2.1"
+  }
+}
