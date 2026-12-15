@@ -2,6 +2,12 @@
 
 [![Testes FinaMoney](https://github.com/renatotester/qa-finamoney/actions/workflows/testes.yml/badge.svg)](https://github.com/renatotester/qa-finamoney/actions/workflows/testes.yml)
 
+> **Portfólio QA · Projeto 5 de 5** · [ver todos](https://github.com/renatotester)
+>
+> **Nome:** QA completo de um produto (manual + automação)  
+> **Função:** Mostrar o ciclo inteiro de QA em um app real: planejar, explorar, reportar bugs, automatizar e impedir que os bugs voltem.  
+> **Habilidades:** Plano de teste · teste exploratório · Issues · BDD/Gherkin · cross-browser · regressão visual · rastreabilidade
+
 O ciclo completo de QA de um produto real, o meu app [FinaMoney](https://renatotester.github.io/finamoney/): **planejar → explorar → reportar bugs → automatizar → evitar que voltem**.
 
 **[▶ Ver o último relatório de testes](https://renatotester.github.io/qa-finamoney/)** · **[🐞 Ver os bugs reportados](https://github.com/renatotester/finamoney/issues?q=label%3Abug+is%3Aclosed)**
